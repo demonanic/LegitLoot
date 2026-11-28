@@ -4,7 +4,9 @@
 - Homepage Organization JSON-LD identifies LegitLoot and its official URL and logo.
 
 ## Verified
-- Repository robots.txt currently allows all crawlers (`User-agent: * / Allow: /`) and publishes the sitemap. The prior auditor recommendation to unblock crawlers does not match this repository file, so no robots change was made.
+- Repository robots.txt currently allows all crawlers (`User-agent: * / Allow: /`) and publishes the sitemap. The auditor recommendation to unblock GPTBot, ClaudeBot, Google-Extended and others conflicts with the repository copy; live deployment behavior could not be independently verified because the browser tool was unavailable. Do not overwrite robots.txt until the live file is checked.
+- Added a factual AI-readable platform guide with FAQ JSON-LD at `legitloot-guide.html`, linked from the homepage footer and included in sitemap.xml. The guide explicitly states current preview limitations, games, credit status and contact details.
+- Added homepage Organization JSON-LD.
 
 ## Cloudflare security headers
 The Cloudflare API connection could read the zone but was unable to create the response-header ruleset (API returned method-not-allowed for this auth scheme). Configure the following at Cloudflare manually via Rules > Transform Rules > Modify Response Header:
