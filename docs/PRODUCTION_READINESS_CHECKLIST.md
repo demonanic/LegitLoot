@@ -28,15 +28,21 @@ Status: pre-launch hardening; this checklist is evidence-driven.
 - [ ] Release rollback plan, change log and smoke test.
 
 ## Current evidence (2026-11-28)
-- Main production project migrations: initial platform schema, profile trigger, RLS, wallet RPC, standard LC wallet, legacy Offerwall.GG callback pipeline, secure callback tables, retired provider execution revocation.
+- Production migrations: eight migration records, covering the initial platform schema, profile trigger, RLS, wallet RPC, standard LC wallet, legacy Offerwall.GG callback pipeline, secure callback tables, and retired provider execution revocation.
 - Production security advisor reports 12 private RLS tables without policies (private-schema isolation needs contextual review, not blanket policies), one authenticated SECURITY DEFINER function warning for get_wallet_summary(), and leaked-password protection disabled. Read-only function-definition and privilege review confirms get_wallet_summary() uses an empty search_path, requires auth.uid(), scopes accounts to that user, and includes posted transactions only. authenticated execute is granted; anon is not. The advisor warning remains under review, not treated as an automatic vulnerability.
 - Production performance advisor reported 10 unindexed foreign keys and two unused indexes.
 - Validated the proposed ten FK indexes on staging (all ten created/read back); staging unindexed-FK advisor count dropped from 41 to 31. The new indexes are not yet workload-used, as expected immediately after creation. Production remains unchanged.
-- Production and staging migration histories differ materially; release migration reconciliation remains a blocker before any production migration application.
 - Production Edge Functions: retired Offerwall.GG postback handler returns HTTP 410; launcher returns HTTP 410. wallet-summary verifies the bearer token via auth.getUser() despite verify_jwt metadata false; review function auth/config and narrow CORS.
 - Terms and Privacy pages on main remain placeholders, expressly not complete legal documents.
 - Phase 1 admin cockpit and Phase 2 legal/user protection are open draft PRs and remain staging-focused. Neither has production E2E acceptance.
 - Payouts/providers are not confirmed launch-ready. No provider activation or payout activation authorized here.
+
+## Migration reconciliation finding (2026-11-28)
+- Production history has 8 records. Staging history has 38 records, including reward-earning, Moonetix, TapResearch, game, payout-simulator, admin-cockpit, account-export/deletion, and Phase 2 changes absent from production history.
+- Repository main currently exposes 9 migration files, not a complete representation of staging's applied schema. Staging migration versions use identifiers different from the filenames in main.
+- This is a serious migration lineage/reproducibility mismatch. Do not use a blanket migration-history repair, migration replay, or production apply to make the counts look aligned.
+- PR #54 (Phase 1) and #56 (Phase 2) are stacked drafts, dependent on one another, and not accepted. They must be tested and then their migration lineage carefully consolidated/reconciled before production.
+- PR #57 is mergeable, but its index migration remains unmerged/unapplied to production. Index evidence is staging-only.
 
 ## Evidence to add
 - Production smoke tests and authenticated account journey.
