@@ -6,6 +6,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_ukFXb72cBXgcbgJIaQhD5w_NPIR7dGS";
 const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = (id) => document.getElementById(id);
 const auth = $("auth"), app = $("app"), results = $("results"), detail = $("detail"), details = $("details");
+const sidebar = $("sidebar"), menu = $("menu"), frame = document.querySelector(".app-frame");
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtNum = (n) => Number(n || 0).toLocaleString();
 let activeView = "overview";
@@ -36,10 +37,23 @@ async function api(action, payload = {}) {
   }
   return body;
 }
+const isMobileNavigation = () => window.matchMedia("(max-width: 780px)").matches;
+function setSidebarOpen(open, restoreFocus = false) {
+  const mobile = isMobileNavigation();
+  const shouldOpen = !!open && mobile && !!lastSession;
+  sidebar.classList.toggle("open", shouldOpen);
+  sidebar.inert = !lastSession || (mobile && !shouldOpen);
+  menu.setAttribute("aria-expanded", String(shouldOpen));
+  menu.setAttribute("aria-label", shouldOpen ? "Close navigation" : "Open navigation");
+  if (shouldOpen) sidebar.querySelector(".nav-item")?.focus({ preventScroll: true });
+  else if (restoreFocus) menu.focus();
+}
 function showSession(session) {
   lastSession = session;
   auth.hidden = !!session;
   app.hidden = !session;
+  frame.classList.toggle("auth-required", !session);
+  setSidebarOpen(false);
   if (session) $("who").textContent = session.user?.email || "Owner session";
   if (!session) {
     overviewSnapshot = null;
@@ -84,7 +98,19 @@ $("login").addEventListener("click", async () => {
 });
 $("password").addEventListener("keydown", (event) => { if (event.key === "Enter") $("login").click(); });
 $("logout").addEventListener("click", async () => { await client.auth.signOut(); });
-$("menu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+menu.addEventListener("click", () => setSidebarOpen(!sidebar.classList.contains("open")));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && isMobileNavigation() && sidebar.classList.contains("open")) {
+    setSidebarOpen(false, true);
+  }
+});
+document.addEventListener("click", (event) => {
+  if (isMobileNavigation() && sidebar.classList.contains("open") &&
+      !sidebar.contains(event.target) && !menu.contains(event.target)) {
+    setSidebarOpen(false);
+  }
+});
+window.addEventListener("resize", () => setSidebarOpen(false));
 $("refresh").addEventListener("click", () => refreshCurrentView());
 $("close-detail").addEventListener("click", () => { detail.hidden = true; details.replaceChildren(); });
 
@@ -98,7 +124,7 @@ function setView(name) {
   $("page-title").textContent = labels[name];
   $("heading").textContent = labels[name];
   $("section-kicker").textContent = "OPERATIONS / " + name.toUpperCase();
-  $("sidebar").classList.remove("open");
+  setSidebarOpen(false);
   if (name === "overview" && !overviewSnapshot) loadOverview();
   if (["providers","redemptions","security","audit","lc"].includes(name)) loadSection(name);
   if (name === "users") $("query").focus({ preventScroll: true });
