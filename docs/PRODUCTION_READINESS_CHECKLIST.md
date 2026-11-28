@@ -29,7 +29,7 @@ Status: pre-launch hardening; this checklist is evidence-driven.
 
 ## Current evidence (2026-11-28)
 - Main production project migrations: initial platform schema, profile trigger, RLS, wallet RPC, standard LC wallet, legacy Offerwall.GG callback pipeline, secure callback tables, retired provider execution revocation.
-- Production security advisor reports 12 private RLS tables without policies (private-schema isolation needs contextual review, not blanket policies), one authenticated SECURITY DEFINER function warning for get_wallet_summary(), and leaked-password protection disabled.
+- Production security advisor reports 12 private RLS tables without policies (private-schema isolation needs contextual review, not blanket policies), one authenticated SECURITY DEFINER function warning for get_wallet_summary(), and leaked-password protection disabled. Read-only function-definition and privilege review confirms get_wallet_summary() uses an empty search_path, requires auth.uid(), scopes accounts to that user, and includes posted transactions only. authenticated execute is granted; anon is not. The advisor warning remains under review, not treated as an automatic vulnerability.
 - Production performance advisor reported 10 unindexed foreign keys and two unused indexes.
 - Validated the proposed ten FK indexes on staging (all ten created/read back); staging unindexed-FK advisor count dropped from 41 to 31. The new indexes are not yet workload-used, as expected immediately after creation. Production remains unchanged.
 - Production and staging migration histories differ materially; release migration reconciliation remains a blocker before any production migration application.
