@@ -1,24 +1,35 @@
-# Website Auditor remediation notes — 2026-11-28
+## Website Auditor remediation
 
-## Implemented in this branch
-- Homepage Organization JSON-LD identifies LegitLoot and its official URL and logo.
+### Implemented in this branch
+- Add homepage Organization JSON-LD.
+- Publish `legitloot-guide.html` with factual platform status and FAQ JSON-LD.
+- Link the guide from the homepage footer and add it to `sitemap.xml`.
+- Replace the Cloudflare-obfuscated Contact href on `earn.html` with a direct `mailto:` link. The previous exact href returned Cloudflare's Email Protection 404 page when fetched directly.
+- Add an explicit navigation control association to the earning page menu toggle (`aria-controls="main-navigation"`) and matching stable nav id.
+- Preserve the earning page's existing category filter buttons and provider behavior.
 
-## Verified
-- Repository robots.txt currently allows all crawlers (`User-agent: * / Allow: /`) and publishes the sitemap. The auditor recommendation to unblock GPTBot, ClaudeBot, Google-Extended and others conflicts with the repository copy; live deployment behavior could not be independently verified because the browser tool was unavailable. Do not overwrite robots.txt until the live file is checked.
-- Added a factual AI-readable platform guide with FAQ JSON-LD at `legitloot-guide.html`, linked from the homepage footer and included in sitemap.xml. The guide explicitly states current preview limitations, games, credit status and contact details.
-- Added homepage Organization JSON-LD.
+### Live verification (2026-11-28)
+- Production `robots.txt` is served from Cloudflare Managed Content. It allows generic crawlers, but explicitly disallows training/extended crawlers including GPTBot, ClaudeBot, Google-Extended, CCBot and Bytespider. This is a Cloudflare configuration issue, not a repository `robots.txt` issue. The user must decide which crawler classes are permitted; do not change without policy approval.
+- Production homepage returns HTTP 200. Response headers include `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`, but no `Strict-Transport-Security` or `X-Frame-Options` header on the homepage response.
+- The exact Cloudflare email-protection href previously on the earning page returns HTTP 404 with a Cloudflare Email Protection interstitial. Replaced the href with direct `mailto:hello@legitloot.site` in this branch.
+- Production `legitloot-guide.html` returned the site's 404 page, and production `sitemap.xml` did not yet list the guide. Expected because the branch is not deployed/merged.
+- Homepage static mark asset returns HTTP 200.
+- Browser accessibility snapshot of the earning page exposes the category filters as named buttons (All, Offerwalls, Surveys, CPA offers, Direct offers). These are intentional category controls, not defects.
+- `earn.html` menu toggle now includes `aria-controls`; additional page-by-page accessibility review remains.
 
-## Cloudflare security headers
-The Cloudflare API connection could read the zone but was unable to create the response-header ruleset (API returned method-not-allowed for this auth scheme). Configure the following at Cloudflare manually via Rules > Transform Rules > Modify Response Header:
-
+### Cloudflare response-header follow-up
+The connected Cloudflare API read the zone but its write operation was rejected for the current authorization method. Proposed headers, to be applied only after checking existing rules and all subdomain requirements:
 - `X-Frame-Options: SAMEORIGIN`
 - `Strict-Transport-Security: max-age=31536000`
 - `Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; upgrade-insecure-requests`
 - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 
-Do not add CSP resource restrictions without validating the site first. Do not add HSTS includeSubDomains or preload until all subdomains are confirmed HTTPS.
+Do not add CSP resource restrictions without validating the site first. Do not add HSTS `includeSubDomains` or `preload` until every subdomain is confirmed HTTPS.
 
-## Remaining audit items
-- The /cdn-cgi/l/email-protection finding is likely an email-protection crawl artifact, not a normal site link. Inspect the report's specific source page before changing contact links.
-- Auditor package reports additional standalone-button and latency findings on multiple pages. These need page-by-page review and browser testing before fixes.
-- CORS wildcard finding requires inspection of backend CORS policy and API use; don't tighten blindly as it can break the site.
+### Still outstanding
+- Decide whether AI answer/search crawlers (as distinct from model-training crawlers) should be allowed through Cloudflare Managed Content. Generic `User-agent: *` currently allows search/reference access, while named AI/training bots are disallowed.
+- Cloudflare response-header policy still requires an authorized dashboard or API path.
+- Auditor's reported wildcard CORS issue requires tracing actual backend/frontend cross-origin needs before tightening; do not blindly change CORS.
+- Performance/latency requires repeatable browser measurements and asset/network analysis.
+- Accessibility needs page-by-page review; no generic removal of standalone buttons.
+- Keep all changes on this branch until reviewed; do not merge to production automatically.
