@@ -6,8 +6,8 @@
 <title>LegitLoot — Owner Command Center</title><link rel="stylesheet" href="admin-cockpit.css">
 </head>
 <body>
-<div class="app-frame">
-<aside class="sidebar" id="sidebar">
+<div class="app-frame auth-required">
+<aside class="sidebar" id="sidebar" inert>
 <a class="brand" href="#overview"><span class="brand-mark">LL</span><span><b>LEGITLOOT</b><small>OWNER CONTROL</small></span></a>
 <div class="side-label">COMMAND</div>
 <nav class="nav" aria-label="Owner navigation">
@@ -24,7 +24,7 @@
 <div class="sidebar-foot"><span class="status-dot"></span> STAGING ENVIRONMENT<br><small>Read-only command center</small></div>
 </aside>
 <main class="main">
-<header class="topbar"><button id="menu" class="icon-button mobile-only" aria-label="Open navigation">☰</button><div class="crumb"><span>LEGITLOOT</span><b>/</b><strong id="page-title">Command Center</strong></div><div class="top-actions"><span class="env-pill">STAGING / READ ONLY</span><span id="who" class="who"></span><button id="logout" class="text-button">Sign out</button></div></header>
+<header class="topbar"><button id="menu" type="button" class="icon-button mobile-only" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button><div class="crumb"><span>LEGITLOOT</span><b>/</b><strong id="page-title">Command Center</strong></div><div class="top-actions"><span class="env-pill">STAGING / READ ONLY</span><span id="who" class="who"></span><button id="logout" class="text-button">Sign out</button></div></header>
 <section id="auth" class="auth-screen"><div class="auth-card"><div class="brand-mark large">LL</div><p class="eyebrow">LEGITLOOT / INTERNAL</p><h1>Owner<br><em>Command Center</em></h1><p class="muted">Restricted operations console. Authorized owner access only.</p><label>Email<input id="email" type="email" autocomplete="username" placeholder="Owner email"></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label><button id="login" class="primary-button">Authenticate <span>→</span></button><p id="authmsg" class="message" role="status"></p><small class="muted">All access is server-authorized and audited.</small></div></section>
 <section id="app" hidden>
 <div class="page-head"><div><p class="eyebrow" id="section-kicker">OPERATIONS / LIVE SNAPSHOT</p><h1 id="heading">Command Center</h1><p id="description" class="muted">A verified snapshot of platform operations. Unavailable sources are identified, never simulated.</p></div><button id="refresh" class="secondary-button">↻ Refresh data</button></div>
