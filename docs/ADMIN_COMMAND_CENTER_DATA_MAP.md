@@ -117,10 +117,11 @@ This mapping does not authorize migrations, deployment of replacement functions,
 ## UEP v1.2 continuation checkpoint — staging and mobile access review (2026-11-28)
 
 ### Branch and preview
-- PR #54 remains OPEN / DRAFT / UNMERGED, targeting `main`; current branch head: `937f953177769560beeb5301ce865164adbbc4cf`.
-- Both Cloudflare Pages projects successfully deployed that exact head:
-  - `legitloot` preview: `https://b8db8fae.legitloot.pages.dev/admin`
-  - `legitloot-preview` preview: `https://8f4cfdf3.legitloot-preview.pages.dev/admin`
+- PR #54 remains OPEN / DRAFT / UNMERGED, targeting `main`; current branch head: `842d8b993f79ab8094253a6350f0b1ce843d07b8`.
+- The mobile accessibility code changes are commit `937f953177769560beeb5301ce865164adbbc4cf`. Both Cloudflare Pages projects deployed that code head successfully.
+- The following documentation-only checkpoint commit `842d8b9` also deployed successfully on both projects:
+  - `legitloot` preview: `https://e8ab52b0.legitloot.pages.dev/admin`
+  - `legitloot-preview` preview: `https://a118d7da.legitloot-preview.pages.dev/admin`
 - No production deployment or merge was performed.
 
 ### Staging authorization evidence
