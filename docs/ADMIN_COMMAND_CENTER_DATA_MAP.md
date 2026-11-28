@@ -112,3 +112,43 @@ This mapping does not authorize migrations, deployment of replacement functions,
 - Wallet categories are rendered as separate currency buckets with explicit Pending, Held, Provisional/Deferred, Reserved, Paid, or Available/other labels derived from the persisted account code. No currency is combined with another.
 - The current staging sample was read-only reconciled: the only posted transaction is a Moonetix pending EL event. It credits 86,000 EL atoms to a test user's `earned_loot_pending` account and debits the platform issuance account by the same amount; the transaction balances to zero. At the configured scale of 1,000 atoms per EL, this is 86 pending EL, not available EL or USD cash. No user cash or LC entries were present in the inspected sample.
 - This sample-level reconciliation is not a complete historical accounting attestation; dashboard labels remain bucket-specific and read-only.
+
+
+## UEP v1.2 continuation checkpoint — staging and mobile access review (2026-11-28)
+
+### Branch and preview
+- PR #54 remains OPEN / DRAFT / UNMERGED, targeting `main`; current branch head: `937f953177769560beeb5301ce865164adbbc4cf`.
+- Both Cloudflare Pages projects successfully deployed that exact head:
+  - `legitloot` preview: `https://b8db8fae.legitloot.pages.dev/admin`
+  - `legitloot-preview` preview: `https://8f4cfdf3.legitloot-preview.pages.dev/admin`
+- No production deployment or merge was performed.
+
+### Staging authorization evidence
+- Supabase project `legitloot-staging` is `ACTIVE_HEALTHY`; deployed `admin-cockpit` Edge Function is version 5 with JWT verification enabled.
+- All four cockpit RPCs (`admin_cockpit_overview`, `admin_cockpit_section`, `admin_search_users`, `admin_user_detail`) are SECURITY DEFINER with empty search_path; the observed definitions include service-role claim and active-owner membership checks.
+- Each RPC denies EXECUTE to `anon` and `authenticated`, and permits `service_role` only.
+- `private` schema USAGE is denied to `anon` and `authenticated`; granted to `service_role`. One active owner membership was observed.
+- The deployed Edge Function CORS preflight was checked: the exact approved preview origin receives its matching `Access-Control-Allow-Origin`; an unrelated origin receives no such header. A POST with a deliberately invalid bearer token returned HTTP 401.
+- Current observed staging audit counts: overview 22, section view 9, user detail view 4, user search 2. These are audit-row counts, not platform usage KPIs.
+
+### Mobile unauthenticated access fix
+- Reproduced that the mobile drawer and sign-out/topbar controls were visible on the login screen, the toggle lacked expanded/control relationships, and Escape did not close it.
+- Updated `admin.html`, `admin-cockpit.css` and `admin-cockpit.js` on this branch. The login state now hides the application navigation/topbar, sets the drawer inert, and exposes `aria-expanded` / `aria-controls` on the toggle. Authenticated mobile drawer logic now updates state, closes on Escape/outside click/view change/resize, and restores focus on Escape.
+- The latest deployed preview was inspected at 390px width. Login content is visible; the application and navigation are hidden; the sidebar is inert; the page has no horizontal overflow. A keyboard Tab cycle through the visible login controls did not focus anything within the drawer.
+- This does **not** verify authenticated drawer behavior. No authenticated owner browser profile was available to this execution, and no owner credentials were requested or used.
+
+### Migration lineage / no-write finding
+- The branch migration `20261127030000_private_operational_rls_hardening.sql` is not present in the current staging migration history.
+- The ten `service_role_backend_access` policies named by that migration are already present on the corresponding staging tables, with `service_role` as the only role and true USING / WITH CHECK predicates. The private schema itself denies USAGE to browser roles.
+- The migration uses plain `CREATE POLICY`; applying it to this current staging state without reconciliation would conflict with already existing policy names. Do not apply it or mark it applied simply to align history. Reconcile the source migration lineage first.
+- The broader staging/repository migration version mismatch remains unresolved. No migrations were applied during this checkpoint.
+
+### Remaining P1 acceptance
+- Obtain a secure owner-authenticated staging browser session; verify actual overview data, all owner module read paths, user search/detail and audit results.
+- Verify authenticated mobile drawer open / Escape / outside close / view selection, and desktop navigation behavior.
+- Run genuine non-owner, invalid-session and expired-session API denial tests. The invalid-token 401 check is complete, but non-owner and expired-session HTTP tests are not.
+- Reconcile branch migration history against the already deployed staging policies without reapplying existing RLS policies.
+- Reconcile the latest evidence into Notion and re-evaluate P1 acceptance. **P1 remains In Progress and is not accepted; P2 remains locked.**
+
+### Guardrails
+No production merge/deployment, staging migration application, access or credential changes, provider activation, payout/withdrawal, account deletion, or cash/EL/LC ledger mutation occurred.
