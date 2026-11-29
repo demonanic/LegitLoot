@@ -78,3 +78,19 @@
 .earned-status-grid b{color:#f4c66a}
 .earned-status-grid p{color:var(--muted);font-size:12px;margin:10px 0 0}
 #wallet-earned-pending-value{color:#e5c27c}
+/* Owner-approved interim legal documents */
+.legal-page{max-width:1100px;margin:auto}
+.legal-content{max-width:900px;margin:32px auto 0;color:#d6cbe4;font:15px/1.75 Inter,system-ui,sans-serif}
+.legal-content h2{font:800 30px/1.1 var(--display);color:#fff;margin:42px 0 14px;letter-spacing:-.02em}
+.legal-content h3{font:800 22px/1.15 var(--display);color:var(--acid);margin:28px 0 10px}
+.legal-content p{margin:0 0 17px;color:#c7bdd7}
+.legal-content a{color:#35e7ff;text-decoration:underline;overflow-wrap:anywhere}
+.legal-content ul,.legal-content ol{padding-left:25px;margin:0 0 20px;color:#c7bdd7}
+.legal-content li{margin:7px 0}
+.legal-content blockquote{border-left:3px solid var(--acid);padding:10px 18px;background:#191226;margin:20px 0}
+.legal-content hr{border:0;border-top:1px solid #49336f;margin:28px 0}
+.legal-content table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px;overflow-wrap:anywhere}
+.legal-content th,.legal-content td{border:1px solid #49336f;padding:10px 12px;text-align:left;vertical-align:top}
+.legal-content th{background:#211638;color:#35e7ff}
+.legal-content code{background:#1b1426;border:1px solid #49336f;padding:2px 4px;overflow-wrap:anywhere}
+@media(max-width:760px){.legal-content{font-size:14px}.legal-content h2{font-size:26px}.legal-content table{font-size:12px}.legal-content th,.legal-content td{padding:7px}}
