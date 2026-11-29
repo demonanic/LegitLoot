@@ -1,7 +1,8 @@
 # LegitLoot Authentication Setup
 
-Project: `gkbqderyjcuxnjbsiffb`  
-Project URL: `https://gkbqderyjcuxnjbsiffb.supabase.co`
+Owner-designated project: `scmnxcsggquwtuyyjnnj`
+Project URL: `https://scmnxcsggquwtuyyjnnj.supabase.co`
+Project dashboard label at last verification: `legitloot-staging` (environment classification and production readiness must be resolved before cutover).
 
 ## Client integration
 
