@@ -17,7 +17,7 @@ The Supabase project above is the owner-designated authoritative target. It is c
 
 ## Frontend client configuration
 
-All browser pages must load `supabase-config.js` before any page script that constructs a Supabase client. The file contains only the project's public URL and publishable key. A publishable key is not authorization: database exposure remains controlled by grants, RLS, authenticated RPC logic, and Edge Function authorization.
+All browser pages must load `supabase-config.js` before any page script that constructs a Supabase client. The file declares `environment: staging` and contains only the designated project's public URL and publishable key. The account and earning client code must fail closed unless the page hostname matches the exact Cloudflare branch-preview format (`8-hex-digits.legitloot.pages.dev`) and the config is the designated staging project. `legitloot.site`, `www.legitloot.site`, the Pages apex alias and other hosts must not initialize against staging. A publishable key is not authorization: database exposure remains controlled by grants, RLS, authenticated RPC logic, and Edge Function authorization.
 
 Never place a Supabase service-role key, secret API key, database password, Moonetix signing salt, provider secret, SMTP secret, or VPS credentials in static files, Git history, Notion, or browser storage.
 
