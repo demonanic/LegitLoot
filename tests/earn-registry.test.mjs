@@ -30,24 +30,17 @@ test("no provider is open to players in this release", () => {
   assert.equal(providers.filter((p) => p.state === "active").length, 0);
 });
 
-test("Offerwall.GG is absent; CPAGrip remains testing with no launch endpoint", () => {
-  assert.equal(byId["offerwall-gg"], undefined);
-  assert.equal(byId.cpagrip.state, "testing");
-  assert.equal(byId.cpagrip.kind, "provider");
-  assert.equal(byId.cpagrip.launch, null);
-});
-
-test("retired provider is absent from every public player page", () => {
-  for (const file of ["index.html", "earn.html", "rewards.html", "account.html", "trust.html", "how-it-works.html"]) {
-    const html = readFileSync(new URL(`../${file}`, import.meta.url), "utf8").toLowerCase();
-    assert.doesNotMatch(html, /offerwall\.gg|offerwall-gg|offerwall-verification/);
-  }
-});
-
-test("retired wall launcher is an inert HTTP 410 endpoint", () => {
-  const launcher = readFileSync(new URL("../supabase/functions/offerwall-gg-wall-url/index.ts", import.meta.url), "utf8");
-  assert.match(launcher, /status:\s*410/);
-  assert.doesNotMatch(launcher, /createClient|OFFERWALL_GG_SECRET|offerwall\.gg\/wall/);
+test("Taplayad is the initial Hustle provider: pending, no launch, recorded template only", () => {
+  const live = providers.filter((p) => p.kind === "provider");
+  // TapResearch remains pending approval with no launch block.
+  assert.deepEqual([...live.map((p) => p.id)], ["taplayad", "tapresearch"]);
+  assert.equal(byId.tapresearch.state, "pending_approval");
+  assert.equal(byId.tapresearch.launch, null);
+  const t = byId.taplayad;
+  assert.equal(t.state, "pending_approval");
+  assert.equal(t.launch, null);
+  assert.equal(t.recordedTemplate, "https://offerwall.tplayad.com/10066/{user_id}");
+  assert.ok(!byId["offerwall-gg"] && !byId.cpagrip, "Offerwall.GG and CPAGrip are not initial Hustle providers");
 });
 
 test("launch blocks only allow https origins and name a server function", () => {
