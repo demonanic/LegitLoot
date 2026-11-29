@@ -1,8 +1,8 @@
 ## Website Auditor remediation
 
 ### Implemented in this branch
-- Add homepage Organization JSON-LD.
-- Publish `legitloot-guide.html` with factual platform status and FAQ JSON-LD.
+- Add homepage Organization JSON-LD (added in follow-up commit `0ee1993`; the earlier branch head was missing it despite this note).
+- Publish `legitloot-guide.html` with factual platform status and FAQ JSON-LD. Follow-up commit `c363ec1` adds a transparent editorial method, correction contact/process description, and conditional affiliate disclosure phrased so it does not claim unverified affiliations or review systems.
 - Link the guide from the homepage footer and add it to `sitemap.xml`.
 - Replace the Cloudflare-obfuscated Contact href on `earn.html` with a direct `mailto:` link. The previous exact href returned Cloudflare's Email Protection 404 page when fetched directly.
 - Add an explicit navigation control association to the earning page menu toggle (`aria-controls="main-navigation"`) and matching stable nav id.
@@ -25,6 +25,11 @@ The connected Cloudflare API read the zone but its write operation was rejected 
 - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 
 Do not add CSP resource restrictions without validating the site first. Do not add HSTS `includeSubDomains` or `preload` until every subdomain is confirmed HTTPS.
+
+### Updated review after Website Analyzer scan
+- Reconciled the analyzer's missing Organization finding: homepage JSON-LD is now present in `index.html`, with factual brand identity, logo, URL, contact email and non-cash status description.
+- The standalone guide now discloses the basis and limits of platform-status statements, distinguishes live vs planned features, states the current absence of active earning-provider offers and cash withdrawals, and explains how to submit corrections. It does not invent a named editor, formal independent reviewer or affiliate relationship.
+- Sitemap already includes the guide URL. The earning page uses a direct `mailto:` contact link. This branch remains an isolated candidate pending build and live preview verification.
 
 ### Still outstanding
 - Decide whether AI answer/search crawlers (as distinct from model-training crawlers) should be allowed through Cloudflare Managed Content. Generic `User-agent: *` currently allows search/reference access, while named AI/training bots are disallowed.
