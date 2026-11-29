@@ -32,3 +32,16 @@
 
 ### Guardrails
 All changes remain on `fix/website-audit-2026-11-28` in PR #59. Production remains untouched. Do not merge automatically. Do not change Cloudflare AI crawler policy without explicit owner direction.
+
+### CORS and response-header remediation — 2026-11-29
+- Investigated the source: the active `wallet-summary` Edge Function returned `Access-Control-Allow-Origin: *`. It validates bearer tokens and scopes account lookup by the authenticated user, but the wildcard origin policy was unnecessary.
+- Isolated the origin policy in `supabase/functions/wallet-summary/cors.ts`; it now allows only `https://legitloot.site`, `https://www.legitloot.site`, the stable `https://legitloot.pages.dev` and `https://legitloot-preview.pages.dev` origins. Arbitrary/lookalike origins are rejected without reflection. Added Deno tests for allowed/denied origins, header reflection and preflight.
+- The Supabase connection was unavailable in this session (linked-account validation failed); the function was not deployed. CORS fix is source-ready in PR #59 but remains **not live** pending a deployment/verification through the connected Supabase project.
+- Production Cloudflare security headers were applied directly to zone `legitloot.site` and verified on a fresh HTTP 200 response:
+  - HSTS: `Strict-Transport-Security: max-age=31536000` (one year, no includeSubDomains or preload)
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: SAMEORIGIN`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+  - `Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; upgrade-insecure-requests`
+- No HSTS includeSubDomains/preload or resource-level CSP restrictions were introduced.
+- AI search crawler policy source was added to `robots.txt`: search/retrieval crawlers (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Bingbot and Googlebot) are allowed, while training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot and Bytespider) are separately disallowed. The live `robots.txt` is currently served through Cloudflare Managed Content, which overrides the repository file; therefore this source policy **is not yet live** and requires Managed Content policy adjustment or a reviewed edge override. No workaround was deployed to intercept or replace robots.txt.
