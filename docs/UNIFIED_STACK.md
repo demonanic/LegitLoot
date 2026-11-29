@@ -56,7 +56,7 @@ Before cutover: reconcile migration lineage, test registration/confirmation/rese
 
 ## Known legacy dependencies
 
-The current production branch hardcodes the former Supabase project in `account-auth.js`. The target project already has more recent wallet, earned-loot, Moonetix, consent, account protection, and admin-cockpit migrations. The legacy project must not be paused or deleted until users/data/secrets/functions/domain callbacks have been reconciled and migration/cutover verified.
+The current production branch hardcodes the former Supabase project in `account-auth.js`. The repository `main` tree currently has 9 SQL migration files (2026-11-08 through 2026-11-24), while the designated Supabase project has 46 applied migration records (2026-11-09 through 2026-11-28) with different version identifiers and additional wallet, earned-loot, Moonetix, consent, account lifecycle, dispute, and admin-cockpit changes. These histories are not a safe direct replay pair. Establish a reviewed schema baseline and reconcile each migration's intent before any deployment or migration-history repair. The target's `private.platform_settings` currently contains only seven unrelated settings, all disabled; no signup, Terms, Privacy, or redirect policy settings were found. Do not point registration to this backend until the current legal policy versions and signup configuration are approved and established. The legacy project must not be paused or deleted until users/data/secrets/functions/domain callbacks have been reconciled and migration/cutover verified.
 
 ## Evidence recorded
 
