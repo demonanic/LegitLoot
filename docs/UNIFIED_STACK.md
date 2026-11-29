@@ -64,5 +64,5 @@ The current production branch hardcodes the former Supabase project in `account-
 - Designated Supabase project `scmnxcsggquwtuyyjnnj` is ACTIVE_HEALTHY in us-east-1, Postgres 17.
 - Target migration history includes wallet, Moonetix, account consent/deletion/export, and admin-cockpit migrations through 2026-11-28.
 - Target security advisor (2026-11-29) currently reports 29 RLS-enabled/no-policy informational findings for private schema tables, 12 authenticated SECURITY DEFINER function warnings, and leaked-password protection disabled. Review each function's intended access and grants; do not apply blanket changes.
-- Shotlane checked the live site at Galaxy, iPad, and desktop sizes: page rendered with no horizontal overflow or broken images, but brand text overlaps at multiple widths and hero copy overlaps on iPad.
-- Gateway inventory has no registered server; Notion purchase record indicates the existing Contabo VPS should be connected rather than replaced.
+- Shotlane checked live and branch-preview pages at Galaxy, iPad, and desktop sizes: HTTP 200, no horizontal overflow or broken images. The tagline has been removed from the header markup on the integration branch; latest visual retest is pending. Hero copy overlap on iPad remains identified for design review.
+- Gateway inventory has no registered server. The Notion purchase record indicates the existing Contabo VPS should be connected rather than replaced. Gateway inbox access currently requires owner acceptance of updated Gateway Terms before its mailbox can be inspected.
