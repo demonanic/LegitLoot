@@ -1,7 +1,8 @@
 (() => {
-  const SUPABASE_URL = "https://gkbqderyjcuxnjbsiffb.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jFPcXIil4Hq1fkJtQ1tYZw_L_SDegFr";
-  const client = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const config = window.LEGITLOOT_SUPABASE_CONFIG;
+  const client = config?.url && config?.publishableKey && window.supabase?.createClient
+    ? window.supabase.createClient(config.url, config.publishableKey)
+    : null;
   const $ = (id) => document.getElementById(id);
   if (!client) {
     const status = $("auth-status");
