@@ -1,0 +1,30 @@
+name: Earning registry tests
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "earn-providers.js"
+      - "earn-hub.js"
+      - "tests/earn-registry.test.mjs"
+      - ".github/workflows/earn-registry-tests.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "earn-providers.js"
+      - "earn-hub.js"
+      - "tests/earn-registry.test.mjs"
+      - ".github/workflows/earn-registry-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/earn-registry.test.mjs
