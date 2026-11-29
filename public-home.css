@@ -11,7 +11,7 @@
 .page-home .site-header .brand .acid{color:var(--ll-acid)}
 .page-home .site-header .brand-crown{position:absolute;left:3.4cqw;top:-1.5cqw;width:2.9cqw;color:var(--ll-acid);transform:rotate(-6deg)}
 .page-home .site-header .brand-crown svg{display:block;width:100%}
-.page-home .site-header .brand-tag{display:block;margin:.75cqw 0 0 1.5cqw;font:italic 800 1.5cqw/1 var(--ll-display);letter-spacing:.05em;text-transform:uppercase;text-shadow:none;white-space:nowrap}
+/* Header tagline removed from markup to keep the wordmark legible. */
 .page-home .site-header .brand-tag i{color:var(--ll-pink);font-style:normal}
 .page-home .main-nav{position:absolute;top:0;right:0;height:max(4.15cqw,50px);gap:clamp(12px,2.1cqw,36px);padding:0 1.6cqw 0 2cqw;background:var(--ll-ink)}
 .page-home .main-nav a{padding:8px 0;color:var(--ll-bone);font:800 clamp(14px,1.3cqw,22px)/1 var(--ll-display);letter-spacing:.03em}
