@@ -23,7 +23,7 @@
 .ll-hero{position:relative;container-type:inline-size;background:var(--ll-ink);border-bottom:4px solid var(--ll-acid)}
 .ll-hero__art{aspect-ratio:1672/570;background:var(--ll-ink) url(assets/skuz-arcade-neon.webp) center/100% 100% no-repeat}
 .ll-hero__copy{position:absolute;inset:0}
-.ll-hero__slab{position:absolute;left:57.4cqw;top:7.2cqw;transform:rotate(-4deg);transform-origin:left top}
+.ll-hero__slab{position:absolute;left:57.4cqw;top:5.5cqw;transform:rotate(-4deg);transform-origin:left top}
 .ll-hero h1{margin:0;max-width:none;color:var(--ll-bone);font:italic 900 6.15cqw/.86 var(--ll-display);letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap;text-shadow:.25cqw .25cqw 0 #000}
 .ll-hero h1 span{color:var(--ll-acid)}
 .ll-hero__swipe{position:absolute;left:1cqw;right:-2.5cqw;bottom:-1.25cqw;height:.95cqw;background:var(--ll-pink);clip-path:polygon(0 40%,18% 5%,52% 30%,100% 0,98% 70%,61% 100%,27% 72%,1% 100%)}
