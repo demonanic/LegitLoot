@@ -1,21 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const allowedOrigins = new Set([
-  "https://legitloot.site",
-  "https://www.legitloot.site",
-  "https://legitloot.pages.dev",
-  "https://legitloot-preview.pages.dev",
-]);
-
-const corsHeadersFor = (origin: string | null) => {
-  const headers: Record<string, string> = {
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Vary": "Origin",
-  };
-  if (origin && allowedOrigins.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
-  return headers;
-};
+import { corsHeadersFor, corsOriginAllowed } from "./cors.ts";
 
 const json = (body: unknown, status = 200, origin: string | null = null) =>
   new Response(JSON.stringify(body), {
@@ -29,7 +14,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
-  if (origin && !allowedOrigins.has(origin)) {
+  if (origin && !corsOriginAllowed(origin)) {
     return json({ error: "Origin not allowed" }, 403, origin);
   }
   if (req.method !== "POST" && req.method !== "GET") return json({ error: "Method not allowed" }, 405, origin);
