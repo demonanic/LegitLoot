@@ -89,3 +89,13 @@
 .legal-content th{background:#211638;color:#35e7ff}
 .legal-content code{background:#1b1426;border:1px solid #49336f;padding:2px 4px;overflow-wrap:anywhere}
 @media(max-width:760px){.legal-content{font-size:14px}.legal-content h2{font-size:26px}.legal-content table{font-size:12px}.legal-content th,.legal-content td{padding:7px}}
+
+
+/* Account page accessibility */
+.account-page .site-footer small{color:#b5a9c9}
+@media(max-width:760px){
+ .account-page .auth-form label{font-size:12px}
+ .account-page .fine-print{font-size:12px;line-height:1.6}
+ .account-page .wallet-box small,.account-page .status-grid small,.account-page .status-grid span{font-size:12px}
+ .account-page .mobile-dock span{font-size:8px}
+}
