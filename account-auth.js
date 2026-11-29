@@ -1,9 +1,17 @@
 (() => {
   const config = window.LEGITLOOT_SUPABASE_CONFIG;
-  const client = config?.url && config?.publishableKey && window.supabase?.createClient
+  const isApprovedPreviewHost = /^[a-f0-9]{8}\\.legitloot\\.pages\\.dev$/i.test(window.location.hostname);
+  const isStagingTarget = config?.environment === "staging" &&
+    config.url === "https://scmnxcsggquwtuyyjnnj.supabase.co";
+  const $ = (id) => document.getElementById(id);
+  if (!isApprovedPreviewHost || !isStagingTarget) {
+    const status = $("auth-status");
+    if (status) status.innerHTML = "<b>ACCOUNT UNAVAILABLE</b><p>The staging account service is restricted to approved branch previews. No account action was sent.</p>";
+    return;
+  }
+  const client = config?.publishableKey && window.supabase?.createClient
     ? window.supabase.createClient(config.url, config.publishableKey)
     : null;
-  const $ = (id) => document.getElementById(id);
   if (!client) {
     const status = $("auth-status");
     if (status) status.innerHTML = "<b>ACCOUNT UNAVAILABLE</b><p>The authentication library could not load. Refresh the page or try again later.</p>";
@@ -108,28 +116,19 @@
       button.disabled = false;
     }
   });
-  $("signup-form").addEventListener("submit", async (event) => {
+  $("signup-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    const button = event.currentTarget.querySelector("button[type=submit]");
-    button.disabled = true;
-    try {
-      const { data, error } = await client.auth.signUp({
-        email: $("signup-email").value.trim(),
-        password: $("signup-password").value,
-        options: {
-          data: { display_name: $("signup-name").value.trim() },
-          emailRedirectTo: window.location.origin + "/account.html"
-        }
-      });
-      if (error) throw error;
-      if (data.session && data.user) await showSignedIn(data.user);
-      else showMessage("CHECK YOUR EMAIL", "Your registration was received. Open the confirmation email to activate your account, then return here to sign in.");
-    } catch (error) {
-      showMessage("ACCOUNT NOT CREATED", error.message || "Please try again.", true);
-    } finally {
-      button.disabled = false;
-    }
+    showMessage(
+      "REGISTRATION NOT READY",
+      "Account creation is disabled while the Terms, Privacy Notice, age-verification policy and server-side consent configuration are awaiting approval.",
+      true
+    );
   });
+  const signupButton = $("signup-form")?.querySelector('button[type="submit"]');
+  if (signupButton) {
+    signupButton.disabled = true;
+    signupButton.textContent = "REGISTRATION NOT READY";
+  }
   $("reset-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = event.currentTarget.querySelector("button[type=submit]");
