@@ -32,9 +32,9 @@ test("no provider is open to players in this release", () => {
 
 test("Taplayad is the initial Hustle provider: pending, no launch, recorded template only", () => {
   const live = providers.filter((p) => p.kind === "provider");
-  // TapResearch (owner request 2026-11-22) is listed in "testing" with no launch block.
+  // TapResearch remains pending approval with no launch block.
   assert.deepEqual([...live.map((p) => p.id)], ["taplayad", "tapresearch"]);
-  assert.equal(byId.tapresearch.state, "testing");
+  assert.equal(byId.tapresearch.state, "pending_approval");
   assert.equal(byId.tapresearch.launch, null);
   const t = byId.taplayad;
   assert.equal(t.state, "pending_approval");
