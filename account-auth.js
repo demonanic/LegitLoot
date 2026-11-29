@@ -51,8 +51,9 @@
       });
       const { data, error } = await Promise.race([request, timeout]);
       if (error) throw error;
-      if (!data || !data.lootCoins || !data.cash ||
-          data.lootCoins.available == null ||
+      const lootCoins = data?.gameCredits ?? data?.lootCoins;
+      if (!data || !lootCoins || !data.cash ||
+          lootCoins.available == null ||
           data.cash.availableCents == null ||
           data.cash.pendingCents == null ||
           data.cash.withdrawalReservedCents == null ||
@@ -60,7 +61,7 @@
           data.cash.heldCents == null) {
         throw new Error("Wallet summary response was incomplete");
       }
-      const lootCoinsAtoms = Number(data.lootCoins.available);
+      const lootCoinsAtoms = Number(lootCoins.available);
       if (!Number.isFinite(lootCoinsAtoms)) throw new Error("Invalid LootCoins balance");
       $("wallet-lootcoins-available").textContent = (lootCoinsAtoms / 10000).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 4 }) + " LC";
       $("wallet-cash-available").textContent = formatUsd(data.cash.availableCents);
