@@ -81,6 +81,10 @@
   .page-home .site-header .brand{left:2.6cqw;top:3.4cqw;font-size:10.9cqw;text-shadow:.4cqw .4cqw 0 #000}
   .page-home .site-header .brand-crown{left:6cqw;top:-2.7cqw;width:5.2cqw}
   .page-home .site-header .brand-tag{margin:1.4cqw 0 0 2.4cqw;font-size:2.75cqw}
+  .page-home .site-header .brand{max-width:calc(100% - 72px)}
+  .page-home .site-header .brand-word{white-space:nowrap}
+  .page-home .site-header .brand-tag{white-space:normal;max-width:60vw;line-height:1.15}
+  .page-home .site-header{min-height:clamp(92px,24cqw,150px)}
   .page-home .menu-toggle{position:absolute;top:8px;right:8px;border:2px solid var(--ll-bone);background:var(--ll-ink);color:var(--ll-bone)}
   .page-home .main-nav{top:62px;right:0;left:0;height:auto;padding:8px 16px 14px;border-bottom:3px solid var(--ll-pink);background:var(--ll-ink)}
   .page-home .main-nav a{min-height:46px;font-size:19px}
