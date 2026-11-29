@@ -33,7 +33,7 @@ The current account form does not collect all of these inputs and currently call
 
 ## Wallet contract
 
-The target database exposes `public.get_wallet_summary()`. Catalog verification found it is SECURITY DEFINER, configured with an empty search_path, executable by authenticated and service_role, and not executable by anon. The existing frontend expects a response shape with `lootCoins.available` and `cash.{availableCents,pendingCents,withdrawalReservedCents,paidCents,heldCents}`. Confirm the actual RPC response shape against the target project before enabling the wallet UI. No balances or ledger entries are changed by this integration branch.
+The target database exposes `public.get_wallet_summary()`. Read-only SQL verified it is SECURITY DEFINER, configured with an empty search_path, executable by authenticated and service_role, and not executable by anon. Its actual JSONB response uses `gameCredits.available` for LootCoins plus `cash.{availableCents,pendingCents,withdrawalReservedCents,paidCents,heldCents}`. The branch frontend now reads `gameCredits` first and retains `lootCoins` as a compatibility fallback. An authenticated disposable-account end-to-end read is still required before wallet UI acceptance. No balances or ledger entries are changed by this integration branch.
 
 ## Provider policy
 
