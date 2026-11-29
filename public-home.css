@@ -20,6 +20,27 @@
 .page-home .main-nav a.nav-signup{margin-left:-.9cqw;border-color:var(--ll-acid);background:var(--ll-acid);color:var(--ll-ink)}
 .page-home .main-nav a.nav-signup:hover{background:#d4ff6a;color:var(--ll-ink)}
 
+
+/* Brand tagline must sit below the wordmark rather than collide with its line box. */
+.page-home .site-header .brand-word{display:block;line-height:.9}
+.page-home .site-header .brand-tag{
+  display:block;
+  position:relative;
+  clear:both;
+  margin:clamp(6px,.75cqw,12px) 0 0 clamp(8px,1.5cqw,22px);
+  max-width:min(34cqw,420px);
+  white-space:normal;
+  line-height:1.15;
+}
+@media (max-width:760px){
+  .page-home .site-header .brand{left:2.6cqw;top:3.4cqw;max-width:calc(100% - 70px)}
+  .page-home .site-header .brand-tag{max-width:68vw;margin-top:1.2cqw;font-size:3.1cqw;line-height:1.2}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .page-home .site-header .brand{left:5cqw;top:2cqw}
+  .page-home .site-header .brand-tag{max-width:28cqw;font-size:1.7cqw}
+}
+
 /* Hero */
 .ll-hero{position:relative;container-type:inline-size;background:var(--ll-ink);border-bottom:4px solid var(--ll-acid)}
 .ll-hero__art{aspect-ratio:1672/570;background:var(--ll-ink) url(assets/skuz-arcade-neon.webp) center/100% 100% no-repeat}
