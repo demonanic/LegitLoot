@@ -1,6 +1,6 @@
 (() => {
   const config = window.LEGITLOOT_SUPABASE_CONFIG;
-  const isApprovedPreviewHost = /^[a-f0-9]{8}\\.legitloot\\.pages\\.dev$/i.test(window.location.hostname);
+  const isApprovedPreviewHost = /^[a-f0-9]{8}\.legitloot\.pages\.dev$/i.test(window.location.hostname);
   const isStagingTarget = config?.environment === "staging" &&
     config.url === "https://scmnxcsggquwtuyyjnnj.supabase.co";
   const $ = (id) => document.getElementById(id);
