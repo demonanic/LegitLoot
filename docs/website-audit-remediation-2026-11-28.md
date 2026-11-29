@@ -28,7 +28,7 @@ Do not add CSP resource restrictions without validating the site first. Do not a
 
 ### Updated review after Website Analyzer scan
 - Reconciled the analyzer's missing Organization finding: homepage JSON-LD is now present in `index.html`, with factual brand identity, logo, URL, contact email and non-cash status description.
-- The standalone guide now discloses the basis and limits of platform-status statements, distinguishes live vs planned features, states the current absence of active earning-provider offers and cash withdrawals, and explains how to submit corrections. It does not invent a named editor, formal independent reviewer or affiliate relationship.
+- The standalone guide now discloses the basis and limits of platform-status statements, distinguishes live vs planned features, states the current absence of active earning-provider offers and cash withdrawals, and explains how to submit corrections. It identifies LegitLoot as the content owner, records the November 28, 2026 review date, explains that content is maintained by the LegitLoot team (not independent third-party research), and describes the stated review cadence. It does not invent a named individual editor or affiliate relationship.
 - Sitemap already includes the guide URL. The earning page uses a direct `mailto:` contact link. This branch remains an isolated candidate pending build and live preview verification.
 
 ### Still outstanding
