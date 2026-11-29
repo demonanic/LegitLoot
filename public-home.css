@@ -49,8 +49,8 @@
 .ll-hero h1{margin:0;max-width:none;color:var(--ll-bone);font:italic 900 6.15cqw/.86 var(--ll-display);letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap;text-shadow:.25cqw .25cqw 0 #000}
 .ll-hero h1 span{color:var(--ll-acid)}
 .ll-hero__swipe{position:absolute;left:1cqw;right:-2.5cqw;bottom:-1.25cqw;height:.95cqw;background:var(--ll-pink);clip-path:polygon(0 40%,18% 5%,52% 30%,100% 0,98% 70%,61% 100%,27% 72%,1% 100%)}
-.ll-hero__lede{position:absolute;left:58.5cqw;top:23.3cqw;width:34cqw;margin:0;color:var(--ll-bone);font:800 1.72cqw/1.18 var(--ll-display);letter-spacing:.02em;text-align:center;text-transform:uppercase}
-.ll-hero__actions{position:absolute;left:60.3cqw;top:28.2cqw;display:flex;gap:2cqw}
+.ll-hero__lede{position:absolute;left:58.5cqw;top:25.1cqw;width:34cqw;margin:0;color:var(--ll-bone);font:800 1.72cqw/1.18 var(--ll-display);letter-spacing:.02em;text-align:center;text-transform:uppercase}
+.ll-hero__actions{position:absolute;left:60.3cqw;top:30cqw;display:flex;gap:2cqw}
 .ll-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:3.75cqw;padding:0 1.9cqw;font:italic 900 1.62cqw/1 var(--ll-display);letter-spacing:.02em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
 .ll-btn--acid{background:var(--ll-acid);color:var(--ll-ink);clip-path:polygon(1% 8%,30% 0,64% 5%,100% 0,99% 55%,100% 96%,66% 100%,31% 95%,0 100%,2% 50%)}
 .ll-btn--acid:hover{background:#d4ff6a}
