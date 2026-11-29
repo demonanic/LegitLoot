@@ -23,13 +23,9 @@ Never place a Supabase service-role key, secret API key, database password, Moon
 
 ## Signup and account constraints
 
-The target backend exposes the JWT-protected `signup-with-consent` Edge Function. It currently requires:
-- valid email, password, and display name;
-- a valid date of birth and minimum age of 18;
-- explicit acceptance of the current Terms and Privacy versions;
-- server-configured terms/privacy versions, signup enabled flag, and confirmation redirect.
+The target backend exposes the JWT-protected `signup-with-consent` Edge Function. It requires valid email/password/display name, a valid date of birth and 18+ age, explicit acceptance of Terms and Privacy, exact configured policy versions, signup enabled state, and a server-side confirmation redirect.
 
-The current account form does not collect all of these inputs and currently calls `auth.signUp()` directly. Therefore signup cannot safely be considered unified until the account form calls this function and records the required inputs. Do not bypass the function or relax age/consent checks to make signup appear to work.
+The public legal pages in `develop` explicitly state that the Terms and Privacy Notice are drafts and are not approved for use; the `develop` signup form sends draft policy version strings. The designated project's `private.platform_settings` has no signup, Terms, Privacy, or redirect settings, and the only seven existing platform settings are unrelated and disabled. The `main` integration branch now disables account creation instead of bypassing the target consent function. Do not enable signup, change the draft policy versions, or accept personal information until final policies are approved and matching backend configuration exists.
 
 ## Wallet contract
 
@@ -56,7 +52,7 @@ Before cutover: reconcile migration lineage, test registration/confirmation/rese
 
 ## Known legacy dependencies
 
-The current production branch hardcodes the former Supabase project in `account-auth.js`. The repository `main` tree currently has 9 SQL migration files (2026-11-08 through 2026-11-24), while the designated Supabase project has 46 applied migration records (2026-11-09 through 2026-11-28) with different version identifiers and additional wallet, earned-loot, Moonetix, consent, account lifecycle, dispute, and admin-cockpit changes. These histories are not a safe direct replay pair. Establish a reviewed schema baseline and reconcile each migration's intent before any deployment or migration-history repair. The target's `private.platform_settings` currently contains only seven unrelated settings, all disabled; no signup, Terms, Privacy, or redirect policy settings were found. Do not point registration to this backend until the current legal policy versions and signup configuration are approved and established. The legacy project must not be paused or deleted until users/data/secrets/functions/domain callbacks have been reconciled and migration/cutover verified.
+The current production branch hardcodes the former Supabase project in `account-auth.js`. The repository's `main` branch currently contains 9 SQL migration files; `develop` contains 16; the designated Supabase project has 46 applied migration records, including additional wallet, Moonetix, account lifecycle, dispute, retention and admin-cockpit changes. The backend is ahead of both maintained source branches, and migration version identifiers do not line up one-to-one. Several related migration PRs remain open and target different branches (`main`, `develop`, or stacked feature branches). Establish the canonical migration source, fetch/compare the source files from each relevant branch/PR, and create a reviewed baseline before any migration or migration-history repair. Never replay the database blindly. The target's `private.platform_settings` currently contains only seven unrelated settings, all disabled; no signup, Terms, Privacy, or redirect policy settings were found. Do not point registration to this backend until the current legal policy versions and signup configuration are approved and established. The legacy project must not be paused or deleted until users/data/secrets/functions/domain callbacks have been reconciled and migration/cutover verified.
 
 ## Evidence recorded
 
