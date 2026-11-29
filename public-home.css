@@ -11,8 +11,7 @@
 .page-home .site-header .brand .acid{color:var(--ll-acid)}
 .page-home .site-header .brand-crown{position:absolute;left:3.4cqw;top:-1.5cqw;width:2.9cqw;color:var(--ll-acid);transform:rotate(-6deg)}
 .page-home .site-header .brand-crown svg{display:block;width:100%}
-.page-home .site-header .brand-tag{display:block;margin:.75cqw 0 0 1.5cqw;font:italic 800 1.5cqw/1 var(--ll-display);letter-spacing:.05em;text-transform:uppercase;text-shadow:none;white-space:nowrap}
-.page-home .site-header .brand-tag i{color:var(--ll-pink);font-style:normal}
+/* Tagline removed: the wordmark remains legible across viewport widths. */
 .page-home .main-nav{position:absolute;top:0;right:0;height:max(4.15cqw,50px);gap:clamp(12px,2.1cqw,36px);padding:0 1.6cqw 0 2cqw;background:var(--ll-ink)}
 .page-home .main-nav a{padding:8px 0;color:var(--ll-bone);font:800 clamp(14px,1.3cqw,22px)/1 var(--ll-display);letter-spacing:.03em}
 .page-home .main-nav a:hover{color:var(--ll-acid)}
@@ -80,7 +79,6 @@
 @media (max-width:760px){
   .page-home .site-header .brand{left:2.6cqw;top:3.4cqw;font-size:10.9cqw;text-shadow:.4cqw .4cqw 0 #000}
   .page-home .site-header .brand-crown{left:6cqw;top:-2.7cqw;width:5.2cqw}
-  .page-home .site-header .brand-tag{margin:1.4cqw 0 0 2.4cqw;font-size:2.75cqw}
   .page-home .menu-toggle{position:absolute;top:8px;right:8px;border:2px solid var(--ll-bone);background:var(--ll-ink);color:var(--ll-bone)}
   .page-home .main-nav{top:62px;right:0;left:0;height:auto;padding:8px 16px 14px;border-bottom:3px solid var(--ll-pink);background:var(--ll-ink)}
   .page-home .main-nav a{min-height:46px;font-size:19px}
@@ -107,4 +105,9 @@
   .ll-coins__steps{flex-direction:column;align-items:flex-start;gap:12px}
   .ll-coins__steps li{padding:0;border-left:0;font-size:19px}
 }
+@media (min-width:761px) and (max-width:1100px){
+  .ll-hero__lede{top:26.2cqw}
+  .ll-hero__actions{top:31.1cqw}
+}
+
 @media (prefers-reduced-motion:reduce){.page-home *{transition:none}}
