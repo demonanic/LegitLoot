@@ -69,12 +69,5 @@
   .mobile-dock a.active{color:#c8ff19;text-shadow:0 0 10px #c8ff1988}
 }
 
-/* Earned Loot wallet */
-.earned-wallet-grid .earned-wallet{border-color:#8e6b32;background:linear-gradient(145deg,#241d17,#15131a)}
-.earned-wallet-grid .earned-wallet strong{color:#f4c66a}
-.earned-wallet-grid .earned-wallet>span{display:block;font:700 22px var(--display);color:#f4c66a;margin:2px 0 10px}
-.earned-status-grid{grid-template-columns:minmax(0,1fr);margin-top:12px}
-.earned-status-grid article{border-color:#80612f;background:#201a17}
-.earned-status-grid b{color:#f4c66a}
-.earned-status-grid p{color:var(--muted);font-size:12px;margin:10px 0 0}
-#wallet-earned-pending-value{color:#e5c27c}
+/* Phase 2 signup consent presentation */
+.consent-panel{display:grid;gap:14px;padding:15px;border:1px solid #49336f;border-radius:12px;background:#151027;margin:18px 0}.consent-check{display:flex;align-items:flex-start;gap:10px;line-height:1.6;font-size:14px;color:#e8dcff}.consent-check input{flex:0 0 auto;width:20px;height:20px;margin:3px 0;accent-color:#ff4fd8}.consent-check a{color:#35e7ff;text-decoration:underline}
