@@ -78,7 +78,11 @@
 
   // Launching is only wired up for active providers.
   const config = window.LEGITLOOT_SUPABASE_CONFIG;
-  const client = config?.url && config?.publishableKey && window.supabase?.createClient
+  const isApprovedPreviewHost = /^[a-f0-9]{8}\.legitloot\.pages\.dev$/i.test(window.location.hostname);
+  const isStagingTarget = config?.environment === "staging" &&
+    config.url === "https://scmnxcsggquwtuyyjnnj.supabase.co";
+  const client = isApprovedPreviewHost && isStagingTarget &&
+    config?.publishableKey && window.supabase?.createClient
     ? window.supabase.createClient(config.url, config.publishableKey)
     : null;
 

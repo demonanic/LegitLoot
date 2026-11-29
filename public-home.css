@@ -11,7 +11,7 @@
 .page-home .site-header .brand .acid{color:var(--ll-acid)}
 .page-home .site-header .brand-crown{position:absolute;left:3.4cqw;top:-1.5cqw;width:2.9cqw;color:var(--ll-acid);transform:rotate(-6deg)}
 .page-home .site-header .brand-crown svg{display:block;width:100%}
-.page-home .site-header .brand-tag{display:block;margin:.75cqw 0 0 1.5cqw;font:italic 800 1.5cqw/1 var(--ll-display);letter-spacing:.05em;text-transform:uppercase;text-shadow:none;white-space:nowrap}
+/* Header tagline removed from markup to keep the wordmark legible. */
 .page-home .site-header .brand-tag i{color:var(--ll-pink);font-style:normal}
 .page-home .main-nav{position:absolute;top:0;right:0;height:max(4.15cqw,50px);gap:clamp(12px,2.1cqw,36px);padding:0 1.6cqw 0 2cqw;background:var(--ll-ink)}
 .page-home .main-nav a{padding:8px 0;color:var(--ll-bone);font:800 clamp(14px,1.3cqw,22px)/1 var(--ll-display);letter-spacing:.03em}
@@ -19,6 +19,27 @@
 .page-home .main-nav a.nav-login,.page-home .main-nav a.nav-signup{display:inline-flex;align-items:center;min-height:max(2.5cqw,36px);padding:0 1.3cqw;border:2px solid var(--ll-bone);border-radius:4px}
 .page-home .main-nav a.nav-signup{margin-left:-.9cqw;border-color:var(--ll-acid);background:var(--ll-acid);color:var(--ll-ink)}
 .page-home .main-nav a.nav-signup:hover{background:#d4ff6a;color:var(--ll-ink)}
+
+
+/* Brand tagline must sit below the wordmark rather than collide with its line box. */
+.page-home .site-header .brand-word{display:block;line-height:.9}
+.page-home .site-header .brand-tag{
+  display:block;
+  position:relative;
+  clear:both;
+  margin:clamp(6px,.75cqw,12px) 0 0 clamp(8px,1.5cqw,22px);
+  max-width:min(34cqw,420px);
+  white-space:normal;
+  line-height:1.15;
+}
+@media (max-width:760px){
+  .page-home .site-header .brand{left:2.6cqw;top:3.4cqw;max-width:calc(100% - 70px)}
+  .page-home .site-header .brand-tag{max-width:68vw;margin-top:1.2cqw;font-size:3.1cqw;line-height:1.2}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .page-home .site-header .brand{left:5cqw;top:2cqw}
+  .page-home .site-header .brand-tag{max-width:28cqw;font-size:1.7cqw}
+}
 
 /* Hero */
 .ll-hero{position:relative;container-type:inline-size;background:var(--ll-ink);border-bottom:4px solid var(--ll-acid)}
@@ -28,8 +49,8 @@
 .ll-hero h1{margin:0;max-width:none;color:var(--ll-bone);font:italic 900 6.15cqw/.86 var(--ll-display);letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap;text-shadow:.25cqw .25cqw 0 #000}
 .ll-hero h1 span{color:var(--ll-acid)}
 .ll-hero__swipe{position:absolute;left:1cqw;right:-2.5cqw;bottom:-1.25cqw;height:.95cqw;background:var(--ll-pink);clip-path:polygon(0 40%,18% 5%,52% 30%,100% 0,98% 70%,61% 100%,27% 72%,1% 100%)}
-.ll-hero__lede{position:absolute;left:58.5cqw;top:23.3cqw;width:34cqw;margin:0;color:var(--ll-bone);font:800 1.72cqw/1.18 var(--ll-display);letter-spacing:.02em;text-align:center;text-transform:uppercase}
-.ll-hero__actions{position:absolute;left:60.3cqw;top:28.2cqw;display:flex;gap:2cqw}
+.ll-hero__lede{position:absolute;left:58.5cqw;top:25.1cqw;width:34cqw;margin:0;color:var(--ll-bone);font:800 1.72cqw/1.18 var(--ll-display);letter-spacing:.02em;text-align:center;text-transform:uppercase}
+.ll-hero__actions{position:absolute;left:60.3cqw;top:30cqw;display:flex;gap:2cqw}
 .ll-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:3.75cqw;padding:0 1.9cqw;font:italic 900 1.62cqw/1 var(--ll-display);letter-spacing:.02em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
 .ll-btn--acid{background:var(--ll-acid);color:var(--ll-ink);clip-path:polygon(1% 8%,30% 0,64% 5%,100% 0,99% 55%,100% 96%,66% 100%,31% 95%,0 100%,2% 50%)}
 .ll-btn--acid:hover{background:#d4ff6a}
@@ -81,6 +102,10 @@
   .page-home .site-header .brand{left:2.6cqw;top:3.4cqw;font-size:10.9cqw;text-shadow:.4cqw .4cqw 0 #000}
   .page-home .site-header .brand-crown{left:6cqw;top:-2.7cqw;width:5.2cqw}
   .page-home .site-header .brand-tag{margin:1.4cqw 0 0 2.4cqw;font-size:2.75cqw}
+  .page-home .site-header .brand{max-width:calc(100% - 72px)}
+  .page-home .site-header .brand-word{white-space:nowrap}
+  .page-home .site-header .brand-tag{white-space:normal;max-width:60vw;line-height:1.15}
+  .page-home .site-header{min-height:clamp(92px,24cqw,150px)}
   .page-home .menu-toggle{position:absolute;top:8px;right:8px;border:2px solid var(--ll-bone);background:var(--ll-ink);color:var(--ll-bone)}
   .page-home .main-nav{top:62px;right:0;left:0;height:auto;padding:8px 16px 14px;border-bottom:3px solid var(--ll-pink);background:var(--ll-ink)}
   .page-home .main-nav a{min-height:46px;font-size:19px}
